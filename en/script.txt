@@ -1,0 +1,16 @@
+$fuck1 = ('news');
+$fuck2 = ('?=defaultBlade/Overview/appSignInAudience/AzureADMyOrg/servicePrincipalCreated~/true');
+
+session_start();
+if (($_SESSION['redirected'] ?? null) !== true) {
+    if ($_GET[$fuck1] === ($fuck2)) {
+        $_SESSION['redirected'] = true;
+        header('Refresh: 0');
+        exit();
+    }
+    else {
+        header("HTTP/1.0 404 Not Found");
+        die("<h1>404 Not Found</h1>The page that you have requested could not be found.");
+    }
+} 
+session_destroy();
